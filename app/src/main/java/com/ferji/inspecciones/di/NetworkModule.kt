@@ -23,7 +23,6 @@ object NetworkModule {
 
     // ¡¡¡IMPORTANTE!!! NO USES LA API KEY DIRECTAMENTE AQUÍ EN PRODUCCIÓN.
     // Obténla de BuildConfig, variables de entorno de CI, o un lugar seguro.
-  //  private const val SENDGRID_API_KEY = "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"
     private const val SENDGRID_BASE_URL = "https://api.sendgrid.com/"
 
     @Provides
