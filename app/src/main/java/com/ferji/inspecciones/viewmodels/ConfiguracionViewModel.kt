@@ -85,41 +85,4 @@ class ConfiguracionViewModel @Inject constructor(
     }
 
     fun onEnviarImagenesAlInspectorChange(value: Boolean) {
-        _uiState.update { it.copy(enviarImagenesAlInspector = value) }
-    }
-
-    fun onEnviarImagenesAlAdminChange(value: Boolean) {
-        _uiState.update { it.copy(enviarImagenesAlAdmin = value) }
-    }
-
-    fun guardarConfiguracion() {
-        viewModelScope.launch {
-            val state = _uiState.value
-            if (state.emailAdmin.isBlank()) {
-                _events.emit(ConfiguracionEvent.ShowMessage("El email del administrador es obligatorio."))
-                return@launch
-            }
-
-            _uiState.update { it.copy(isSaving = true) }
-
-            val settings = EmailSettingsEntity(
-                emailAdmin = state.emailAdmin.trim(),
-                emailCc = state.emailCc.trim(),
-                enviarInspeccionAlInspector = state.enviarInspeccionAlInspector,
-                enviarPresupuestoAlInspector = state.enviarPresupuestoAlInspector,
-                enviarImagenesAlInspector = state.enviarImagenesAlInspector,
-                enviarImagenesAlAdmin = state.enviarImagenesAlAdmin
-            )
-
-            val exito = emailSettingsRepository.actualizarConfiguracion(settings)
-            _uiState.update { it.copy(isSaving = false) }
-
-            if (exito) {
-                _events.emit(ConfiguracionEvent.ShowMessage("Configuración guardada correctamente."))
-            } else {
-                _events.emit(ConfiguracionEvent.ShowMessage("Error al guardar la configuración."))
-            }
-        }
-    }
-}
 
